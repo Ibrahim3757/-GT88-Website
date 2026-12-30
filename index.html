@@ -4,70 +4,70 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07110d">
+<meta name="description" content="GT88 premium free-play game collection. Demo balance has no cash value and cannot be withdrawn or redeemed.">
 <title>GT88 — Premium Free Play</title>
 <style>
-:root{--bg:#07100c;--panel:#101b15;--panel2:#14231a;--green:#16a365;--gold:#d9b45c;--muted:#9aab9f;--line:#26392d;--white:#f4f7f4}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#173a28 0,#07100c 42%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+:root{--bg:#07100c;--panel:#101b15;--green:#16a365;--gold:#d9b45c;--muted:#9aab9f;--line:#26392d;--white:#f4f7f4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% -20%,#173a28 0,#07100c 42%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
 a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:#07100ceF;border-bottom:1px solid #26392d;backdrop-filter:blur(14px)}
+header{position:sticky;top:0;z-index:10;background:#07100cef;border-bottom:1px solid #26392d;backdrop-filter:blur(14px)}
 .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:1.5px;font-size:25px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#20c47b,#075b39);display:grid;place-items:center;color:#fff;box-shadow:0 5px 22px #16a36555}
-.brand em{font-style:normal;color:var(--gold)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:1.5px;font-size:25px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#20c47b,#075b39);display:grid;place-items:center;color:#fff;box-shadow:0 5px 22px #16a36555}.brand em{font-style:normal;color:var(--gold)}
 .actions{display:flex;gap:9px}.btn{border:1px solid var(--gold);border-radius:11px;padding:11px 17px;font-weight:800;font-size:13px;cursor:pointer}.btn.ghost{background:transparent;color:var(--gold)}.btn.primary{background:linear-gradient(135deg,#e7c873,#b58b35);color:#151208;border:0}
-.hero{margin:26px 0 20px;min-height:260px;border:1px solid #44634a;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(110deg,#0e281b 0%,#0a1710 54%,#1c2b19 100%);box-shadow:0 18px 50px #0007}
-.hero:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:8%;top:-100px;background:radial-gradient(circle,#d9b45c38,transparent 68%);border:1px solid #d9b45c33}
-.hero-content{position:relative;padding:35px 34px;max-width:660px}.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:12px 0}.hero h1 span{color:var(--gold)}.hero p{color:#c3d1c6;max-width:490px;line-height:1.6;margin:0 0 20px;font-size:14px}.hero .btn{display:inline-block}
+.hero{margin:26px 0 20px;min-height:300px;border:1px solid #44634a;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(90deg,#07100c 0%,#07100cdd 42%,#07100c22 100%),url('assets/woman-portrait.jpg') right center/auto 100% no-repeat,#0d2418;box-shadow:0 18px 50px #0007}
+.hero-content{position:relative;padding:40px 34px;max-width:660px}.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:12px 0}.hero h1 span{color:var(--gold)}.hero p{color:#c3d1c6;max-width:490px;line-height:1.6;margin:0 0 20px;font-size:14px}.hero .btn{display:inline-block}
 .demo-note{display:inline-flex;gap:8px;align-items:center;margin-top:14px;color:#b7c9bd;font-size:11px}.dot{width:7px;height:7px;background:#24c77c;border-radius:50%;box-shadow:0 0 12px #24c77c}
-.jackpot{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(100deg,#14281b,#0c1710);border:1px solid #38523d;border-radius:16px;padding:15px 20px;margin:20px 0}.jackpot small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px}.jackpot strong{font-size:clamp(22px,4vw,31px);color:var(--gold);letter-spacing:2px}.jackpot .tag{font-size:10px;color:#c4d4c8;border:1px solid #38523d;padding:6px 9px;border-radius:20px}
-.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 0 13px}.section-head h2{font-size:20px;margin:0}.section-head span{color:var(--muted);font-size:12px}
-.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.cat{background:linear-gradient(145deg,#15241a,#0e1812);border:1px solid var(--line);border-radius:13px;padding:15px 8px;text-align:center;font-weight:850;font-size:12px;transition:.2s}.cat b{display:block;font-size:22px;margin-bottom:6px}.cat:hover{border-color:var(--gold);transform:translateY(-2px)}
-.games{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:95px}.game{border:1px solid var(--line);background:var(--panel);border-radius:16px;overflow:hidden;transition:.2s}.game:hover{transform:translateY(-3px);border-color:#537b5d}.art{height:142px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#174b32,#101b14 60%,#49391a)}.art:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#f0d17b35,transparent 55%)}.art .symbol{font-size:52px;filter:drop-shadow(0 8px 12px #0008);z-index:1}.provider{position:absolute;left:10px;top:10px;background:#07100dcc;border:1px solid #ffffff22;border-radius:7px;padding:5px 7px;font-size:9px;font-weight:800;z-index:2}.game-info{padding:12px}.game-info h3{font-size:13px;margin:0 0 5px}.game-info p{font-size:10px;color:var(--muted);margin:0 0 12px}.play{width:100%;border:0;border-radius:9px;padding:9px;background:linear-gradient(100deg,#168c59,#20b878);color:white;font-weight:900;cursor:pointer}
-footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;border-top:1px solid #26392d;backdrop-filter:blur(14px)}.bottom{display:grid;grid-template-columns:repeat(5,1fr);height:65px;align-items:center}.bottom a{text-align:center;color:#9aab9f;font-size:10px;font-weight:700}.bottom b{display:block;font-size:18px;margin-bottom:2px}.bottom a.active{color:var(--gold)}
 .notice{padding:10px 13px;border-radius:10px;background:#17251a;border:1px solid #344a35;color:#c4d1c7;font-size:11px;margin:14px 0}
-@media(max-width:760px){.games{grid-template-columns:repeat(2,1fr)}.categories{gap:6px}.cat{font-size:10px;padding:12px 3px}.cat b{font-size:19px}.hero-content{padding:28px 22px}.hero{min-height:245px}.nav{height:64px}.brand{font-size:21px}.btn{padding:10px 12px;font-size:11px}.art{height:125px}}
-@media(min-width:761px){.hero-content{padding:45px 48px}.art{height:165px}}
+.jackpot{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(100deg,#14281b,#0c1710);border:1px solid #38523d;border-radius:16px;padding:15px 20px;margin:20px 0}.jackpot small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px}.jackpot strong{font-size:clamp(22px,4vw,31px);color:var(--gold);letter-spacing:2px}.tag{font-size:10px;color:#c4d4c8;border:1px solid #38523d;padding:6px 9px;border-radius:20px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 0 13px}.section-head h2{font-size:20px;margin:0}.section-head span{color:var(--muted);font-size:12px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.cat{background:linear-gradient(145deg,#15241a,#0e1812);border:1px solid var(--line);border-radius:13px;padding:15px 8px;text-align:center;font-weight:850;font-size:12px;transition:.2s}.cat b{display:block;font-size:22px;margin-bottom:6px}.cat:hover,.cat.selected{border-color:var(--gold);transform:translateY(-2px);color:var(--gold)}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:95px}.game{border:1px solid var(--line);background:var(--panel);border-radius:16px;overflow:hidden;transition:.2s}.game:hover{transform:translateY(-3px);border-color:#537b5d}
+.art{height:155px;position:relative;overflow:hidden;background:#102017}.art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.game:hover .art img{transform:scale(1.06)}.art:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#07100c99);pointer-events:none}.provider{position:absolute;left:10px;top:10px;background:#07100dcc;border:1px solid #ffffff33;border-radius:7px;padding:5px 7px;font-size:9px;font-weight:800;z-index:2}
+.game-info{padding:12px}.game-info h3{font-size:13px;margin:0 0 5px}.game-info p{font-size:10px;color:var(--muted);margin:0 0 12px}.play{width:100%;border:0;border-radius:9px;padding:9px;background:linear-gradient(100deg,#168c59,#20b878);color:white;font-weight:900;cursor:pointer}
+footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;border-top:1px solid #26392d;backdrop-filter:blur(14px)}.bottom{display:grid;grid-template-columns:repeat(5,1fr);height:65px;align-items:center}.bottom a{text-align:center;color:#9aab9f;font-size:10px;font-weight:700}.bottom b{display:block;font-size:18px;margin-bottom:2px}.bottom a.active{color:var(--gold)}
+@media(max-width:760px){.games{grid-template-columns:repeat(2,1fr);gap:10px}.categories{gap:6px}.cat{font-size:10px;padding:12px 3px}.cat b{font-size:19px}.hero-content{padding:28px 22px}.hero{min-height:255px;background-position:center,right center;background-size:auto 100%}.nav{height:64px}.brand{font-size:21px}.btn{padding:10px 12px;font-size:11px}.art{height:125px}}
+@media(min-width:761px){.hero-content{padding:45px 48px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-  <a class="brand" href="#"><span class="logo">88</span><span>GT<em>88</em></span></a>
-  <div class="actions"><a class="btn ghost" href="#login" onclick="gate('Login')">LOGIN</a><a class="btn primary" href="#register" onclick="gate('Registration')">REGISTER</a></div>
+<a class="brand" href="#"><span class="logo">88</span><span>GT<em>88</em></span></a>
+<div class="actions"><a class="btn ghost" href="#login" onclick="gate('Login')">LOGIN</a><a class="btn primary" href="#register" onclick="gate('Registration')">REGISTER</a></div>
 </div></header>
 <main class="wrap">
-  <section class="hero"><div class="hero-content">
-    <div class="eyebrow">WELCOME TO GT88</div>
-    <h1>PLAY THE MOMENT.<br><span>ENJOY THE GAME.</span></h1>
-    <p>Explore a premium collection of free-play games in one place. Discover new favourites and enjoy the experience.</p>
-    <a class="btn primary" href="#games" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">EXPLORE GAMES&nbsp; →</a>
-    <div class="demo-note"><i class="dot"></i> FREE-PLAY DEMO · NO REAL-MONEY PLAY</div>
-  </div></section>
-  <div class="notice">✨ <b>GT88 Notice:</b> Welcome! Explore our demo game collection. Demo Balance has no cash value and cannot be withdrawn or redeemed.</div>
-  <section class="jackpot"><div><small>DEMO JACKPOT · LIVE DISPLAY</small><strong id="jackpot">৳ 8,888,888</strong></div><span class="tag">DEMO ONLY</span></section>
-  <div class="section-head"><h2>Explore Categories</h2><span>Choose your style</span></div>
-  <nav class="categories">
-    <a class="cat" href="#games" onclick="filterGames('HOT')"><b>🔥</b>HOT</a>
-    <a class="cat" href="#games" onclick="filterGames('SLOT')"><b>🎰</b>SLOT</a>
-    <a class="cat" href="#games" onclick="filterGames('LIVE')"><b>🎥</b>LIVE</a>
-    <a class="cat" href="#games" onclick="filterGames('POKER')"><b>♠️</b>POKER</a>
-    <a class="cat" href="#games" onclick="filterGames('FISHING')"><b>🐠</b>FISHING</a>
-  </nav>
-  <div class="section-head" id="games"><h2>Featured Games</h2><span>Free-play preview</span></div>
-  <section class="games" id="gameGrid">
-    <article class="game" data-cat="HOT SLOT"><div class="art"><span class="provider">GT88 ORIGINAL</span><span class="symbol">🐉</span></div><div class="game-info"><h3>Golden Dragon</h3><p>Featured · Slot</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
-    <article class="game" data-cat="SLOT HOT"><div class="art" style="background:linear-gradient(135deg,#4a2518,#17140e 65%,#59431b)"><span class="provider">GT88 ORIGINAL</span><span class="symbol">💎</span></div><div class="game-info"><h3>Diamond Fortune</h3><p>Popular · Slot</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
-    <article class="game" data-cat="LIVE"><div class="art" style="background:linear-gradient(135deg,#163d36,#111a18 60%,#4b3a20)"><span class="provider">DEMO TABLE</span><span class="symbol">🎴</span></div><div class="game-info"><h3>Emerald Table</h3><p>Table · Live style</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
-    <article class="game" data-cat="POKER"><div class="art" style="background:linear-gradient(135deg,#182e48,#101721 60%,#3d3420)"><span class="provider">GT88 ORIGINAL</span><span class="symbol">♠️</span></div><div class="game-info"><h3>Royal Poker</h3><p>Cards · Poker</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
-    <article class="game" data-cat="FISHING HOT"><div class="art" style="background:linear-gradient(135deg,#124c56,#101b20 60%,#314a28)"><span class="provider">GT88 ORIGINAL</span><span class="symbol">🐠</span></div><div class="game-info"><h3>Ocean Treasure</h3><p>Arcade · Fishing</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
-    <article class="game" data-cat="SLOT"><div class="art" style="background:linear-gradient(135deg,#3e1d45,#17121d 60%,#4a351b)"><span class="provider">GT88 ORIGINAL</span><span class="symbol">🌙</span></div><div class="game-info"><h3>Moonlight Riches</h3><p>Featured · Slot</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
-    <article class="game" data-cat="LIVE"><div class="art" style="background:linear-gradient(135deg,#4b2d18,#171710 60%,#33472c)"><span class="provider">DEMO TABLE</span><span class="symbol">🎡</span></div><div class="game-info"><h3>Golden Wheel</h3><p>Table · Live style</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
-    <article class="game" data-cat="POKER"><div class="art" style="background:linear-gradient(135deg,#263b25,#101b14 60%,#47351b)"><span class="provider">GT88 ORIGINAL</span><span class="symbol">🃏</span></div><div class="game-info"><h3>Classic Cards</h3><p>Cards · Poker</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
-  </section>
+<section class="hero"><div class="hero-content">
+<div class="eyebrow">WELCOME TO GT88</div><h1>PLAY THE MOMENT.<br><span>ENJOY THE GAME.</span></h1>
+<p>Explore a premium collection of free-play games in one place. Discover new favourites and enjoy the experience.</p>
+<a class="btn primary" href="#games" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">EXPLORE GAMES&nbsp; →</a>
+<div class="demo-note"><i class="dot"></i> FREE-PLAY DEMO · NO REAL-MONEY PLAY</div>
+</div></section>
+<div class="notice">✨ <b>GT88 Notice:</b> Demo Balance has no cash value and cannot be withdrawn or redeemed.</div>
+<section class="jackpot"><div><small>DEMO JACKPOT · DISPLAY ONLY</small><strong>৳ 8,888,888</strong></div><span class="tag">DEMO ONLY</span></section>
+<div class="section-head"><h2>Explore Categories</h2><span>Choose your style</span></div>
+<nav class="categories">
+<a class="cat selected" href="#games" onclick="filterGames('ALL',this)"><b>✦</b>ALL</a>
+<a class="cat" href="#games" onclick="filterGames('SLOT',this)"><b>🎰</b>SLOT</a>
+<a class="cat" href="#games" onclick="filterGames('LIVE',this)"><b>🎥</b>LIVE</a>
+<a class="cat" href="#games" onclick="filterGames('POKER',this)"><b>♠</b>POKER</a>
+<a class="cat" href="#games" onclick="filterGames('FISHING',this)"><b>🐠</b>FISHING</a>
+</nav>
+<div class="section-head" id="games"><h2>Featured Games</h2><span>Free-play preview</span></div>
+<section class="games" id="gameGrid">
+<article class="game" data-cat="SLOT"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/golden-dragon.jpg" alt="Golden Dragon game artwork"></div><div class="game-info"><h3>Golden Dragon</h3><p>Featured · Slot</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
+<article class="game" data-cat="SLOT"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/slot-machine.jpg" alt="Diamond slot machine artwork"></div><div class="game-info"><h3>Diamond Fortune</h3><p>Popular · Slot</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
+<article class="game" data-cat="LIVE"><div class="art"><span class="provider">DEMO TABLE</span><img src="assets/live-dealer.jpg" alt="Live dealer table artwork"></div><div class="game-info"><h3>Emerald Table</h3><p>Table · Live style</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
+<article class="game" data-cat="POKER"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/playing-cards.jpg" alt="Playing cards and poker chips artwork"></div><div class="game-info"><h3>Royal Poker</h3><p>Cards · Poker</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
+<article class="game" data-cat="FISHING"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/fishing.jpg" alt="Underwater fishing game artwork"></div><div class="game-info"><h3>Ocean Treasure</h3><p>Arcade · Fishing</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
+<article class="game" data-cat="SLOT"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/diamond-treasure.jpg" alt="Moonlight diamond treasure artwork"></div><div class="game-info"><h3>Moonlight Riches</h3><p>Featured · Slot</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
+<article class="game" data-cat="AVIATOR"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/airplane.jpg" alt="Airplane game artwork"></div><div class="game-info"><h3>Sky Flight</h3><p>Arcade · Flight demo</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
+<article class="game" data-cat="POKER"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/playing-cards.jpg" alt="Classic playing cards artwork"></div><div class="game-info"><h3>Classic Cards</h3><p>Cards · Poker</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
+</section>
 </main>
 <footer><nav class="wrap bottom">
-  <a class="active" href="#"><b>⌂</b>Home</a><a href="#promotion" onclick="gate('Promotion')"><b>✦</b>Promotion</a><a href="#invitation" onclick="gate('Invitation')"><b>♧</b>Invitation</a><a href="#balance" onclick="gate('Balance')"><b>◈</b>Balance</a><a href="#profile" onclick="gate('Profile')"><b>♙</b>Profile</a>
+<a class="active" href="#"><b>⌂</b>Home</a><a href="#promotion" onclick="gate('Promotion')"><b>✦</b>Promotion</a><a href="#invitation" onclick="gate('Invitation')"><b>♧</b>Invitation</a><a href="#balance" onclick="gate('Balance')"><b>◈</b>Balance</a><a href="#profile" onclick="gate('Profile')"><b>♙</b>Profile</a>
 </nav></footer>
 <script>
-function gate(feature){alert(feature+' — Login/Register feature will be connected in the next development stage. This is a homepage preview.');}
-function filterGames(cat){document.querySelectorAll('.game').forEach(card=>{card.style.display=(cat==='HOT'||card.dataset.cat.includes(cat))?'':'none';});}
+function gate(feature){alert(feature+' — This is the GT88 homepage preview. Login and account features will be connected in a later stage.');}
+function filterGames(cat,el){document.querySelectorAll('.game').forEach(card=>{card.style.display=(cat==='ALL'||card.dataset.cat===cat)?'':'none';});document.querySelectorAll('.cat').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');}
 </script>
 </body></html>
