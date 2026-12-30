@@ -65,25 +65,32 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
 
 
 /* Slot provider strip */
-.provider-panel{display:none;margin:14px 0 18px;padding:12px;background:linear-gradient(145deg,#101b15,#080e0b);border:1px solid #26392d;border-radius:15px}
+/* SLOT PROVIDERS — Copper Brown and Cream */
+.provider-panel{display:none;margin:14px 0 18px;padding:14px;background:linear-gradient(145deg,#080b09,#10130f);border:1px solid #76502f;border-radius:16px}
 .provider-panel.show{display:block}
-.provider-heading{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#d9b45c;margin:0 0 10px}
-.provider-strip{display:flex;gap:9px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 9px;scrollbar-width:thin;scrollbar-color:#16a365 #101b15;-webkit-overflow-scrolling:touch}
-.provider-chip{flex:0 0 auto;min-width:88px;height:43px;padding:0 13px;border:1px solid #34483a;border-radius:10px;background:linear-gradient(145deg,#1a261e,#0b120e);color:#e8eee9;font-size:12px;font-weight:950;letter-spacing:.2px;white-space:nowrap;cursor:pointer;transition:.2s}
+.provider-heading{font-size:13px;font-weight:950;letter-spacing:1.6px;text-align:center;color:#fff1d5;margin:0 0 13px;padding:11px 14px;background:linear-gradient(145deg,#6f3518,#32170d);border:2px solid #c58a3d;border-radius:13px;box-shadow:0 0 12px #9a5b2855}
+.provider-strip{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:3px 2px 11px;scrollbar-width:thin;scrollbar-color:#a96c35 #17110c;-webkit-overflow-scrolling:touch}
+.provider-chip{display:flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:118px;height:72px;padding:8px 12px;border:2px solid #9b6334;border-radius:13px;background:linear-gradient(145deg,#fffdf7,#eee3d0);color:#17120e;font-size:12px;font-weight:950;letter-spacing:.25px;white-space:nowrap;cursor:pointer;transition:.2s;box-shadow:0 3px 8px #0008}
+.provider-chip img{display:block;max-width:94px;max-height:43px;width:auto;height:auto;object-fit:contain}
 
-.provider-chip{display:flex;align-items:center;justify-content:center;min-width:104px;padding:0 12px}
-.provider-chip img{display:block;max-width:82px;max-height:29px;width:auto;height:auto;object-fit:contain}
-.provider-chip[data-provider="ALL"]{min-width:78px;color:#20f080}
-\n.provider-chip.selected{border-color:#20e878;color:#20f080;box-shadow:0 0 12px #16a36555,inset 0 0 10px #16a36522}
-.provider-chip[data-provider="JILI"]{color:#ffcf42}
-.provider-chip[data-provider="PG Soft"]{color:#f2c45c}
-.provider-chip[data-provider="SPRIBE"]{color:#fff}
-.provider-chip[data-provider="CQ9"]{color:#ff9a45}
-.provider-chip[data-provider="Habanero"]{color:#ff744b}
-.provider-chip[data-provider="Pragmatic Play"]{color:#e8d18a}
-.provider-chip[data-provider="Playtech"]{color:#d7dce5}
-.provider-chip[data-provider="JDB"]{color:#e5bd62}
-.provider-empty{display:none;color:#9aab9f;font-size:12px;padding:12px 4px}
+/* Clear typography for text-only providers */
+.provider-chip[data-provider="BT Gaming"],
+.provider-chip[data-provider="Play'n GO"],
+.provider-chip[data-provider="Joker Gaming"],
+.provider-chip[data-provider="BNG"],
+.provider-chip[data-provider="R88"],
+.provider-chip[data-provider="FC Gaming"],
+.provider-chip[data-provider="INOUT"]{
+  color:#713b1c;
+  font-size:13px;
+  font-weight:1000;
+  letter-spacing:.55px;
+  text-shadow:0 1px 1px #ffffff;
+  border-color:#b17a43;
+}
+.provider-chip[data-provider="ALL"]{min-width:88px;color:#fff;background:linear-gradient(145deg,#075b2b,#003b1c);border:2px solid #20e878;font-size:17px;font-weight:950;box-shadow:0 0 13px #087c2055,inset 0 0 8px #20e87822}
+.provider-chip.selected:not([data-provider="ALL"]){border-color:#21df70;box-shadow:0 0 0 2px #21df7044,0 0 13px #21df7066}
+.provider-empty{display:none;color:#f2dfc7;font-size:13px;padding:13px 5px}
 .provider-empty.show{display:block}
 
 </style>
