@@ -27,12 +27,28 @@ header{position:sticky;top:0;z-index:10;background:#07100cef;border-bottom:1px s
 footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;border-top:1px solid #26392d;backdrop-filter:blur(14px)}.bottom{display:grid;grid-template-columns:repeat(5,1fr);height:65px;align-items:center}.bottom a{text-align:center;color:#9aab9f;font-size:10px;font-weight:700}.bottom b{display:block;font-size:18px;margin-bottom:2px}.bottom a.active{color:var(--gold)}
 @media(max-width:760px){.games{grid-template-columns:repeat(2,1fr);gap:10px}.categories{gap:6px}.cat{font-size:10px;padding:12px 3px}.cat b{font-size:19px}.hero-content{padding:28px 22px}.hero{min-height:255px;background-position:center,right center;background-size:auto 100%}.nav{height:64px}.brand{font-size:21px}.btn{padding:10px 12px;font-size:11px}.art{height:125px}}
 @media(min-width:761px){.hero-content{padding:45px 48px}}
+
+.auth-overlay{display:none;position:fixed;inset:0;z-index:30;background:#000c;backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.auth-overlay.open{display:flex}
+.auth-box{width:min(430px,100%);background:linear-gradient(145deg,#14251a,#09120d);border:1px solid #456344;border-radius:20px;padding:24px;position:relative;box-shadow:0 20px 70px #000b;margin:auto}
+.auth-close{position:absolute;right:14px;top:12px;background:#203326;border:1px solid #456344;color:white;border-radius:9px;padding:7px 11px;font-size:18px;cursor:pointer}
+.auth-tabs{display:flex;gap:8px;margin:22px 0 20px}
+.auth-tabs button{flex:1;padding:11px;border:1px solid #456344;border-radius:9px;background:#0b1710;color:#aab9ad;font-weight:850;cursor:pointer}
+.auth-tabs button.active{background:linear-gradient(135deg,#e7c873,#b58b35);color:#151208;border:0}
+.auth-box h2{margin:0;color:var(--gold);font-size:24px}
+.auth-box .sub{color:var(--muted);font-size:12px;margin:7px 0 15px}
+.auth-form label{display:block;font-size:12px;color:#d5e0d7;font-weight:700;margin:12px 0 6px}
+.auth-form input{width:100%;padding:13px;border:1px solid #38523d;border-radius:9px;background:#07100c;color:white;font-size:14px;outline:none}
+.auth-form input:focus{border-color:var(--gold)}
+.auth-submit{width:100%;margin-top:19px;padding:13px;border:0;border-radius:10px;background:linear-gradient(100deg,#168c59,#20b878);color:white;font-weight:900;font-size:14px;cursor:pointer}
+.auth-demo{font-size:10px;color:#aebdb2;text-align:center;margin:14px 0 0}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#"><span class="logo">88</span><span>GT<em>88</em></span></a>
-<div class="actions"><a class="btn ghost" href="auth.html#login">LOGIN</a><a class="btn primary" href="auth.html#register">REGISTER</a></div>
+<div class="actions"><a class="btn ghost" href="#login" onclick="openAuth('login');return false">LOGIN</a><a class="btn primary" href="#register" onclick="openAuth('register');return false">REGISTER</a></div>
 </div></header>
 <main class="wrap">
 <section class="hero"><div class="hero-content">
@@ -63,11 +79,65 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
 <article class="game" data-cat="POKER"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/playing-cards.jpg" alt="Classic playing cards artwork"></div><div class="game-info"><h3>Classic Cards</h3><p>Cards · Poker</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
 </section>
 </main>
+
+<div class="auth-overlay" id="authOverlay" onclick="if(event.target===this)closeAuth()">
+ <section class="auth-box" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <button class="auth-close" type="button" onclick="closeAuth()" aria-label="Close">×</button>
+  <div class="brand"><span class="logo">88</span><span>GT<em>88</em></span></div>
+  <div class="auth-tabs">
+   <button type="button" id="loginTab" onclick="showAuthForm('login')">LOGIN</button>
+   <button type="button" id="registerTab" onclick="showAuthForm('register')">REGISTER</button>
+  </div>
+  <div id="loginPanel">
+   <h2 id="authTitle">Welcome Back</h2>
+   <p class="sub">Login to your GT88 account</p>
+   <form class="auth-form" onsubmit="demoAuth(event)">
+    <label>Username</label><input name="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="Enter username">
+    <label>Password</label><input name="password" type="password" required minlength="8" maxlength="72" autocomplete="current-password" placeholder="Enter password">
+    <button class="auth-submit" type="submit">LOGIN</button>
+   </form>
+  </div>
+  <div id="registerPanel" hidden>
+   <h2>Create Account</h2>
+   <p class="sub">Register your GT88 account</p>
+   <form class="auth-form" onsubmit="demoAuth(event)">
+    <label>Username</label><input name="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="Choose username">
+    <label>Password</label><input id="regPassword" name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Create password">
+    <label>Confirm Password</label><input id="regConfirm" name="confirmPassword" type="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Confirm password">
+    <label>Mobile Number</label><input name="mobileNumber" type="tel" required pattern="[+]?[0-9 -]{10,18}" autocomplete="tel" placeholder="Enter mobile number">
+    <button class="auth-submit" type="submit">CREATE ACCOUNT</button>
+   </form>
+  </div>
+  <p class="auth-demo">DEMO ONLY · Balance has no cash value and cannot be withdrawn.</p>
+ </section>
+</div>
+
 <footer><nav class="wrap bottom">
 <a class="active" href="#"><b>⌂</b>Home</a><a href="#promotion" onclick="gate('Promotion')"><b>✦</b>Promotion</a><a href="#invitation" onclick="gate('Invitation')"><b>♧</b>Invitation</a><a href="#balance" onclick="gate('Balance')"><b>◈</b>Balance</a><a href="#profile" onclick="gate('Profile')"><b>♙</b>Profile</a>
 </nav></footer>
 <script>
 function gate(feature){alert(feature+' — This is the GT88 homepage preview. Login and account features will be connected in a later stage.');}
+
+function openAuth(type){document.getElementById('authOverlay').classList.add('open');showAuthForm(type);}
+function closeAuth(){document.getElementById('authOverlay').classList.remove('open');}
+function showAuthForm(type){
+ const isRegister=type==='register';
+ document.getElementById('loginPanel').hidden=isRegister;
+ document.getElementById('registerPanel').hidden=!isRegister;
+ document.getElementById('loginTab').classList.toggle('active',!isRegister);
+ document.getElementById('registerTab').classList.toggle('active',isRegister);
+ document.getElementById('authTitle').textContent=isRegister?'Create Account':'Welcome Back';
+}
+function demoAuth(event){
+ event.preventDefault();
+ const form=event.target;
+ if(form.closest('#registerPanel') && document.getElementById('regPassword').value!==document.getElementById('regConfirm').value){
+  alert('Passwords do not match.');return;
+ }
+ alert('The form is ready. Account connection will be enabled when the backend is integrated.');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth();});
+
 function filterGames(cat,el){document.querySelectorAll('.game').forEach(card=>{card.style.display=(cat==='ALL'||card.dataset.cat===cat)?'':'none';});document.querySelectorAll('.cat').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');}
 </script>
 </body></html>
