@@ -52,11 +52,22 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
 .auth-switch{display:flex;align-items:center;justify-content:center;gap:9px;margin:18px 0 0;color:#eee;font-size:13px}
 .auth-switch button{border:1px solid #36e45a;border-radius:7px;padding:7px 15px;background:linear-gradient(135deg,#087d35,#19c64b);color:white;font-weight:800;cursor:pointer;box-shadow:0 0 10px #18d34a55}
 
+
+/* Premium GT88 Header Logo */
+.gt88-brand{position:relative;display:flex;align-items:center;gap:2px;font-size:clamp(27px,4vw,36px);font-weight:1000;letter-spacing:-1.5px;line-height:1;text-shadow:0 2px 12px #000}
+.gt88-brand .brand-crown{position:absolute;top:-15px;left:4px;color:#f4c84f;font-size:19px;text-shadow:0 0 12px #e5ae25}
+.gt88-brand .brand-gt{color:#f4f5f7;background:linear-gradient(#fff,#aeb5bd);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.gt88-brand .brand-88{color:#20f044;text-shadow:0 0 10px #16e83c99,0 0 22px #16e83c55}
+.btn.ghost{background:#080d09;color:#f1c65a;border:1px solid #d9b45c;box-shadow:0 0 9px #d9b45c22}
+.btn.primary{background:linear-gradient(135deg,#087c2c,#06451e);color:#fff;border:1px solid #28ef4b;box-shadow:0 0 12px #16e83c66,inset 0 1px 5px #8bff9b44}
+.btn.primary:hover{background:linear-gradient(135deg,#0b9636,#075b27);box-shadow:0 0 18px #16e83c99}
+@media(max-width:760px){.gt88-brand{font-size:27px}.gt88-brand .brand-crown{top:-13px;font-size:16px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="#"><span class="logo">88</span><span>GT<em>88</em></span></a>
+<a class="brand gt88-brand" href="#"><span class="brand-crown">♛</span><span class="brand-gt">GT</span><span class="brand-88">88</span></a>
 <div class="actions"><a class="btn ghost" href="#login" onclick="openAuth('login');return false">LOGIN</a><a class="btn primary" href="#register" onclick="openAuth('register');return false">REGISTER</a></div>
 </div></header>
 <main class="wrap">
