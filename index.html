@@ -63,6 +63,29 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
 .btn.primary:hover{background:linear-gradient(135deg,#0b9636,#075b27);box-shadow:0 0 18px #16e83c99}
 @media(max-width:760px){.gt88-brand{font-size:27px}.gt88-brand .brand-crown{top:-13px;font-size:16px}}
 
+
+/* Slot provider strip */
+.provider-panel{display:none;margin:14px 0 18px;padding:12px;background:linear-gradient(145deg,#101b15,#080e0b);border:1px solid #26392d;border-radius:15px}
+.provider-panel.show{display:block}
+.provider-heading{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#d9b45c;margin:0 0 10px}
+.provider-strip{display:flex;gap:9px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 9px;scrollbar-width:thin;scrollbar-color:#16a365 #101b15;-webkit-overflow-scrolling:touch}
+.provider-chip{flex:0 0 auto;min-width:88px;height:43px;padding:0 13px;border:1px solid #34483a;border-radius:10px;background:linear-gradient(145deg,#1a261e,#0b120e);color:#e8eee9;font-size:12px;font-weight:950;letter-spacing:.2px;white-space:nowrap;cursor:pointer;transition:.2s}
+
+.provider-chip{display:flex;align-items:center;justify-content:center;min-width:104px;padding:0 12px}
+.provider-chip img{display:block;max-width:82px;max-height:29px;width:auto;height:auto;object-fit:contain}
+.provider-chip[data-provider="ALL"]{min-width:78px;color:#20f080}
+\n.provider-chip.selected{border-color:#20e878;color:#20f080;box-shadow:0 0 12px #16a36555,inset 0 0 10px #16a36522}
+.provider-chip[data-provider="JILI"]{color:#ffcf42}
+.provider-chip[data-provider="PG Soft"]{color:#f2c45c}
+.provider-chip[data-provider="SPRIBE"]{color:#fff}
+.provider-chip[data-provider="CQ9"]{color:#ff9a45}
+.provider-chip[data-provider="Habanero"]{color:#ff744b}
+.provider-chip[data-provider="Pragmatic Play"]{color:#e8d18a}
+.provider-chip[data-provider="Playtech"]{color:#d7dce5}
+.provider-chip[data-provider="JDB"]{color:#e5bd62}
+.provider-empty{display:none;color:#9aab9f;font-size:12px;padding:12px 4px}
+.provider-empty.show{display:block}
+
 </style>
 </head>
 <body>
@@ -87,6 +110,32 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
 <a class="cat" href="#games" onclick="filterGames('POKER',this)"><b>♠</b>POKER</a>
 <a class="cat" href="#games" onclick="filterGames('FISHING',this)"><b>🐠</b>FISHING</a>
 </nav>
+
+<div class="provider-panel" id="providerPanel">
+ <div class="provider-heading">SLOT PROVIDERS</div>
+ <div class="provider-strip" id="providerStrip">
+  <button class="provider-chip selected" data-provider="ALL" onclick="filterProvider('ALL',this)">✦ ALL</button>
+  <button class="provider-chip" data-provider="JILI" onclick="filterProvider('JILI',this)"><img src="assets/providers/jili.png" alt="JILI logo" loading="lazy"></button>
+  <button class="provider-chip" data-provider="PG Soft" onclick="filterProvider('PG Soft',this)"><img src="assets/providers/pg-soft.png" alt="PG Soft logo" loading="lazy"></button>
+  <button class="provider-chip" data-provider="SPRIBE" onclick="filterProvider('SPRIBE',this)"><img src="assets/providers/spribe.png" alt="SPRIBE logo" loading="lazy"></button>
+  <button class="provider-chip" data-provider="CQ9" onclick="filterProvider('CQ9',this)"><img src="assets/providers/cq9.png" alt="CQ9 logo" loading="lazy"></button>
+  <button class="provider-chip" data-provider="Habanero" onclick="filterProvider('Habanero',this)"><img src="assets/providers/habanero.png" alt="Habanero logo" loading="lazy"></button>
+  <button class="provider-chip" data-provider="BT Gaming" onclick="filterProvider('BT Gaming',this)">BT GAMING</button>
+  <button class="provider-chip" data-provider="Microgaming" onclick="filterProvider('Microgaming',this)"><img src="assets/providers/microgaming.png" alt="Microgaming logo" loading="lazy"></button>
+  <button class="provider-chip" data-provider="Pragmatic Play" onclick="filterProvider('Pragmatic Play',this)"><img src="assets/providers/pragmatic-play.png" alt="Pragmatic Play logo" loading="lazy"></button>
+  <button class="provider-chip" data-provider="Play'n GO" onclick="filterProvider(&quot;Play'n GO&quot;,this)">PLAY'N GO</button>
+  <button class="provider-chip" data-provider="Joker Gaming" onclick="filterProvider('Joker Gaming',this)">JOKER GAMING</button>
+  <button class="provider-chip" data-provider="BNG" onclick="filterProvider('BNG',this)">BNG</button>
+  <button class="provider-chip" data-provider="JDB" onclick="filterProvider('JDB',this)"><img src="assets/providers/jdb.png" alt="JDB logo" loading="lazy"></button>
+  <button class="provider-chip" data-provider="R88" onclick="filterProvider('R88',this)">R88</button>
+  <button class="provider-chip" data-provider="Playtech" onclick="filterProvider('Playtech',this)"><img src="assets/providers/playtech.png" alt="Playtech logo" loading="lazy"></button>
+  <button class="provider-chip" data-provider="FC Gaming" onclick="filterProvider('FC Gaming',this)">FC GAMING</button>
+  <button class="provider-chip" data-provider="NEXTSPIN" onclick="filterProvider('NEXTSPIN',this)"><img src="assets/providers/nextspin.png" alt="NEXTSPIN logo" loading="lazy"></button>
+  <button class="provider-chip" data-provider="YELLOW BAT" onclick="filterProvider('YELLOW BAT',this)"><img src="assets/providers/yellow-bat.png" alt="YELLOW BAT logo" loading="lazy"></button>
+  <button class="provider-chip" data-provider="INOUT" onclick="filterProvider('INOUT',this)">INOUT</button>
+ </div>
+ <div class="provider-empty" id="providerEmpty">এই Provider-এর কোনো গেম এখনো যোগ করা হয়নি।</div>
+</div>
 <div class="section-head" id="games"><h2>Featured Games</h2><span>Free-play preview</span></div>
 <section class="games" id="gameGrid">
 <article class="game" data-cat="SLOT"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/golden-dragon.jpg" alt="Golden Dragon game artwork"></div><div class="game-info"><h3>Golden Dragon</h3><p>Featured · Slot</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
@@ -162,6 +211,28 @@ function demoAuth(event){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth();});
 
-function filterGames(cat,el){document.querySelectorAll('.game').forEach(card=>{card.style.display=(cat==='ALL'||card.dataset.cat===cat)?'':'none';});document.querySelectorAll('.cat').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');}
+let activeGameCategory='ALL';
+function filterGames(cat,el){
+ activeGameCategory=cat;
+ document.querySelectorAll('.cat').forEach(x=>x.classList.remove('selected'));
+ el.classList.add('selected');
+ const panel=document.getElementById('providerPanel');
+ panel.classList.toggle('show',cat==='SLOT');
+ document.getElementById('providerEmpty').classList.remove('show');
+ document.querySelectorAll('.provider-chip').forEach(x=>x.classList.toggle('selected',x.dataset.provider==='ALL'));
+ document.querySelectorAll('.game').forEach(card=>{card.style.display=(cat==='ALL'||card.dataset.cat===cat)?'':'none';});
+}
+function filterProvider(provider,el){
+ document.querySelectorAll('.provider-chip').forEach(x=>x.classList.remove('selected'));
+ el.classList.add('selected');
+ let shown=0;
+ document.querySelectorAll('.game[data-cat="SLOT"]').forEach(card=>{
+  const match=provider==='ALL'||card.dataset.provider===provider;
+  card.style.display=match?'':'none';
+  if(match)shown++;
+ });
+ document.querySelectorAll('.game:not([data-cat="SLOT"])').forEach(card=>card.style.display='none');
+ document.getElementById('providerEmpty').classList.toggle('show',shown===0);
+}
 </script>
 </body></html>
