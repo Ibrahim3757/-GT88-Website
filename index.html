@@ -48,6 +48,10 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
 @media(max-width:480px){.auth-art{max-height:155px}}
 
 
+
+.auth-switch{display:flex;align-items:center;justify-content:center;gap:9px;margin:18px 0 0;color:#eee;font-size:13px}
+.auth-switch button{border:1px solid #36e45a;border-radius:7px;padding:7px 15px;background:linear-gradient(135deg,#087d35,#19c64b);color:white;font-weight:800;cursor:pointer;box-shadow:0 0 10px #18d34a55}
+
 </style>
 </head>
 <body>
@@ -113,7 +117,10 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
     <button class="auth-submit" type="submit">CREATE ACCOUNT</button>
    </form>
   </div>
-  <p class="auth-demo">Play Smart. Enjoy More. Experience GT88!</p>
+  <div id="registerSwitch" class="auth-switch" hidden>
+   <span>Already have an account?</span>
+   <button type="button" onclick="showAuthForm('login')">LOGIN</button>
+  </div>
  </section>
 </div>
 
@@ -129,6 +136,7 @@ function showAuthForm(type){
  const isRegister=type==='register';
  document.getElementById('loginPanel').hidden=isRegister;
  document.getElementById('registerPanel').hidden=!isRegister;
+ document.getElementById('registerSwitch').hidden=!isRegister;
  document.getElementById('loginTab').classList.toggle('active',!isRegister);
  document.getElementById('registerTab').classList.toggle('active',isRegister);
  document.getElementById('authTitle').textContent=isRegister?'Create Account':'Welcome Back';
