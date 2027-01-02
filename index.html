@@ -121,8 +121,8 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
 .profile-account:after{content:"";position:absolute;right:-72px;top:-48px;width:205px;height:285px;background:linear-gradient(145deg,#83dcff,#39afe5);border-radius:48% 0 0 52%;transform:rotate(-12deg);box-shadow:-8px 0 24px #39afe533}
 .profile-user{position:relative;z-index:1;display:flex;align-items:center;gap:11px;min-width:0}
 .profile-avatar{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d9b45c,#8a6427);border:2px solid #f4d98b;color:#17130b;font-size:25px;font-weight:1000}
-.profile-user-info{min-width:0}.profile-user-info strong{display:block;font-size:16px;overflow-wrap:anywhere}
-.profile-vip{display:inline-flex;align-items:center;justify-content:center;margin-left:7px;padding:5px 10px;border-radius:18px;background:#15231c;border:1px solid #e5c15e;color:#f5d477;font-size:10px;font-weight:950;white-space:nowrap}
+.profile-user-info{min-width:0}.profile-name-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.profile-user-info strong{display:inline-block;font-size:16px;overflow-wrap:anywhere}
+.profile-vip{display:inline-flex;align-items:center;justify-content:center;margin-left:0;padding:5px 10px;border-radius:18px;background:#15231c;border:1px solid #e5c15e;color:#f5d477;font-size:10px;font-weight:950;white-space:nowrap}
 .profile-nickname{display:block;color:#b8c5bc;font-size:11px;margin-top:5px}
 .profile-signin{position:relative;z-index:2;align-self:center;justify-self:center;border:1px solid #fff;border-radius:22px;background:#138ac3;color:#111;padding:10px 13px;font-size:12px;font-weight:950;white-space:nowrap;box-shadow:0 4px 15px #075b8a55;cursor:pointer}
 .profile-metrics{position:relative;z-index:1;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
@@ -222,8 +222,10 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
   <div class="profile-user">
    <div class="profile-avatar" id="profileAvatar">♙</div>
    <div class="profile-user-info">
-    <strong id="profileUsername">সদস্য</strong>
-    <span class="profile-vip">VIP 0</span>
+    <div class="profile-name-row">
+     <strong id="profileUsername">সদস্য</strong>
+     <span class="profile-vip">VIP 0</span>
+    </div>
     <span class="profile-nickname" id="profileNickname">ডাকনাম: ibrahim07</span>
    </div>
   </div>
@@ -331,6 +333,8 @@ function gate(feature){
 function showGT88Profile(){
  if(!currentGT88User){openAuth('login');return;}
  document.getElementById('homePage').style.display='none';
+ document.querySelector('header').style.display='none';
+ document.querySelector('footer').style.display='none';
  const page=document.getElementById('profilePage');
  page.classList.add('profile-visible');
  document.getElementById('profileUsername').textContent=currentGT88User.username||'সদস্য';
@@ -343,6 +347,8 @@ function showGT88Profile(){
 }
 function showGT88Home(){
  document.getElementById('profilePage').classList.remove('profile-visible');
+ document.querySelector('header').style.display='';
+ document.querySelector('footer').style.display='';
  document.getElementById('homePage').style.display='';
  document.getElementById('homeNav').classList.add('active');
  document.getElementById('profileNav').classList.remove('active');
