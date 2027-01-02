@@ -142,6 +142,36 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
 .profile-badge{position:absolute;top:5px;right:7px;min-width:17px;height:17px;padding:0 4px;display:grid;place-items:center;border-radius:20px;background:#e33b45;color:#fff;font-size:9px;font-weight:950}
 @media(max-width:390px){.profile-menu{gap:7px}.profile-menu-item{min-height:85px;font-size:9px}.profile-account{grid-template-columns:1fr 100px;padding:13px}.profile-signin{font-size:11px;padding:9px 10px}}
 
+
+/* GT88 My Wallet Cards */
+#walletCardsPage,#walletAddPage{display:none;min-height:calc(100vh - 20px);padding:16px 14px 100px;background:#fff;color:#171717}
+#walletCardsPage.wallet-visible,#walletAddPage.wallet-visible{display:block}
+.wallet-heading{display:flex;align-items:center;gap:12px;background:#101512;color:#fff;margin:-16px -14px 18px;padding:14px;border-bottom:3px solid #168a4a}
+.wallet-heading h2{margin:0;color:#32b86a;font-size:19px;font-weight:900}
+.wallet-back{width:36px;height:36px;border:1px solid #39443d;border-radius:9px;background:#202923;color:#fff;font-size:24px;cursor:pointer}
+.wallet-list{display:grid;gap:12px}
+.wallet-card{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid #e4e8e5;border-left:5px solid var(--wallet-color);border-radius:13px;background:#fff;box-shadow:0 4px 13px #0000000d}
+.wallet-card img{width:62px;height:42px;object-fit:contain;flex:0 0 62px}
+.wallet-card-info{min-width:0;flex:1}
+.wallet-card-name{font-weight:900;font-size:14px;color:var(--wallet-color)}
+.wallet-card-number{font-size:17px;font-weight:850;letter-spacing:1px;color:#222;margin-top:3px}
+.wallet-card-date{font-size:11px;color:#777;margin-top:4px}
+.wallet-empty{text-align:center;color:#777;padding:35px 12px;border:1px dashed #cbd5ce;border-radius:12px;background:#fafcfb}
+.wallet-add-fab{position:fixed;right:22px;bottom:88px;width:56px;height:56px;border:0;border-radius:50%;background:#e53945;color:#fff;font-size:35px;line-height:1;box-shadow:0 5px 18px #e5394566;cursor:pointer;z-index:20}
+.wallet-provider-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:22px 0}
+.wallet-provider-option{min-height:84px;padding:10px 5px;border:2px solid #e2e5e3;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+.wallet-provider-option.selected{border-color:#e53945;box-shadow:0 0 0 2px #e5394520}
+.wallet-provider-option img{width:72px;height:38px;object-fit:contain}
+.wallet-provider-option span{font-size:12px;font-weight:850;color:#333}
+.wallet-field{display:block;margin:16px 0;color:#222;font-size:13px;font-weight:850}
+.wallet-field input{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:14px 12px;border:1px solid #cfd7d1;border-radius:9px;background:#fff;color:#171717;font-size:16px;outline:none}
+.wallet-password-wrap{position:relative}
+.wallet-password-wrap input{padding-right:54px}
+.wallet-eye{position:absolute;right:8px;top:15px;border:0;background:transparent;color:#333;font-size:20px;padding:5px;cursor:pointer}
+.wallet-submit{width:100%;margin-top:12px;padding:14px;border:0;border-radius:10px;background:#168a4a;color:#fff;font-size:15px;font-weight:900;cursor:pointer}
+.wallet-note{font-size:12px;line-height:1.6;color:#68736c;background:#f1f8f3;border-radius:9px;padding:11px;margin-top:14px}
+.wallet-feedback{min-height:20px;margin:10px 0;color:#c62828;font-size:13px}
+
 </style>
 </head>
 <body>
@@ -260,6 +290,28 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
  </div>
 </section>
 
+
+<section id="walletCardsPage" aria-label="আমার কার্ড">
+ <div class="wallet-heading"><button class="wallet-back" type="button" onclick="backToProfile()">‹</button><h2>আমার কার্ড</h2></div>
+ <div id="walletCardsList" class="wallet-list"><div class="wallet-empty">কার্ডের তালিকা লোড হচ্ছে...</div></div>
+ <button id="walletAddButton" class="wallet-add-fab" type="button" onclick="showWalletAddForm()">+</button>
+</section>
+<section id="walletAddPage" aria-label="ই-ওয়ালেট বাঁধুন">
+ <div class="wallet-heading"><button class="wallet-back" type="button" onclick="showMyCards()">‹</button><h2>ই-ওয়ালেট বাঁধুন</h2></div>
+ <form id="walletAddForm" onsubmit="submitWalletCard(event)">
+  <div class="wallet-provider-options">
+   <button class="wallet-provider-option" type="button" data-wallet-provider="BKASH" onclick="selectWalletProvider('BKASH')"><img src="assets/payment-providers/bkash.png" alt="বিকাশ"><span>বিকাশ</span></button>
+   <button class="wallet-provider-option" type="button" data-wallet-provider="NAGAD" onclick="selectWalletProvider('NAGAD')"><img src="assets/payment-providers/nagad.png" alt="নগদ"><span>নগদ</span></button>
+   <button class="wallet-provider-option" type="button" data-wallet-provider="ROCKET" onclick="selectWalletProvider('ROCKET')"><img src="assets/payment-providers/rocket.png" alt="রকেট"><span>রকেট</span></button>
+  </div>
+  <label class="wallet-field">মোবাইল নম্বর<input id="walletMobileNumber" type="tel" inputmode="numeric" maxlength="13" placeholder="মোবাইল নম্বর লিখুন" required></label>
+  <label class="wallet-field">ট্রানজ্যাকশন পাসওয়ার্ড<div class="wallet-password-wrap"><input id="walletTransactionPassword" type="password" minlength="8" maxlength="72" pattern="[A-Za-z0-9]{8,72}" placeholder="৮–৭২ অক্ষর বা সংখ্যা" required><button class="wallet-eye" type="button" onclick="toggleTransactionPassword()">◉</button></div></label>
+  <div class="wallet-note">প্রথম কার্ড যোগ করার সময় নতুন ট্রানজ্যাকশন পাসওয়ার্ড তৈরি করুন। পরের কার্ডগুলো যোগ করতে একই পাসওয়ার্ড ব্যবহার করুন। শুধু ইংরেজি অক্ষর ও সংখ্যা ব্যবহার করুন।</div>
+  <p id="walletFeedback" class="wallet-feedback" role="status"></p>
+  <button class="wallet-submit" id="walletSubmitButton" type="submit">জমা দিন</button>
+ </form>
+</section>
+
 <div class="auth-overlay" id="authOverlay" onclick="if(event.target===this)closeAuth()">
  <section class="auth-box" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <button class="auth-close" type="button" onclick="closeAuth()" aria-label="Close">×</button>
@@ -332,6 +384,8 @@ function gate(feature){
 }
 function showGT88Profile(){
  if(!currentGT88User){openAuth('login');return;}
+ document.getElementById('walletCardsPage').classList.remove('wallet-visible');
+ document.getElementById('walletAddPage').classList.remove('wallet-visible');
  document.getElementById('homePage').style.display='none';
  document.querySelector('header').style.display='none';
  document.querySelector('footer').style.display='none';
@@ -346,6 +400,8 @@ function showGT88Profile(){
 }
 function showGT88Home(){
  document.getElementById('profilePage').classList.remove('profile-visible');
+ document.getElementById('walletCardsPage').classList.remove('wallet-visible');
+ document.getElementById('walletAddPage').classList.remove('wallet-visible');
  document.querySelector('header').style.display='';
  document.querySelector('footer').style.display='';
  document.getElementById('homePage').style.display='';
@@ -353,7 +409,158 @@ function showGT88Home(){
  document.getElementById('profileNav').classList.remove('active');
  window.scrollTo({top:0,behavior:'instant'});
 }
+
+let selectedWalletProvider = '';
+let walletCardsData = {cards:[], total:0, maximum:5};
+
+function walletPage(id){
+ document.getElementById('profilePage').classList.remove('profile-visible');
+ document.getElementById('walletCardsPage').classList.remove('wallet-visible');
+ document.getElementById('walletAddPage').classList.remove('wallet-visible');
+ document.getElementById(id).classList.add('wallet-visible');
+ window.scrollTo({top:0,behavior:'instant'});
+}
+
+function backToProfile(){
+ document.getElementById('walletCardsPage').classList.remove('wallet-visible');
+ document.getElementById('walletAddPage').classList.remove('wallet-visible');
+ document.getElementById('profilePage').classList.add('profile-visible');
+ window.scrollTo({top:0,behavior:'instant'});
+}
+
+async function showMyCards(){
+ if(!currentGT88User){openAuth('login');return;}
+ walletPage('walletCardsPage');
+ const list=document.getElementById('walletCardsList');
+ document.getElementById('walletAddButton').style.display='none';
+ list.textContent='কার্ডের তালিকা লোড হচ্ছে...';
+ try{
+  walletCardsData=await GT88Auth.getCards();
+  renderWalletCards();
+ }catch(error){
+  list.textContent=error.message||'কার্ডের তালিকা পাওয়া যায়নি।';
+ }
+}
+
+function renderWalletCards(){
+ const list=document.getElementById('walletCardsList');
+ list.replaceChildren();
+ const cards=walletCardsData.cards||[];
+ const addButton=document.getElementById('walletAddButton');
+ addButton.style.display=cards.length>=5?'none':'block';
+
+ if(!cards.length){
+  const empty=document.createElement('div');
+  empty.className='wallet-empty';
+  empty.textContent='এখনো কোনো কার্ড যোগ করা হয়নি। নতুন কার্ড যোগ করতে + চাপুন।';
+  list.appendChild(empty);
+  return;
+ }
+
+ const details={
+  BKASH:{name:'বিকাশ',logo:'assets/payment-providers/bkash.png',color:'#d91b68'},
+  NAGAD:{name:'নগদ',logo:'assets/payment-providers/nagad.png',color:'#f07824'},
+  ROCKET:{name:'রকেট',logo:'assets/payment-providers/rocket.png',color:'#8b4aa8'}
+ };
+
+ cards.forEach(card=>{
+  const info=details[card.provider];
+  if(!info)return;
+  const item=document.createElement('article');
+  item.className='wallet-card';
+  item.style.setProperty('--wallet-color',info.color);
+
+  const logo=document.createElement('img');
+  logo.src=info.logo;
+  logo.alt=info.name;
+
+  const content=document.createElement('div');
+  content.className='wallet-card-info';
+
+  const name=document.createElement('div');
+  name.className='wallet-card-name';
+  name.textContent=info.name;
+
+  const number=document.createElement('div');
+  number.className='wallet-card-number';
+  number.textContent=card.maskedNumber;
+
+  const date=document.createElement('div');
+  date.className='wallet-card-date';
+  const parsedDate=new Date(card.createdAt);
+  date.textContent=Number.isNaN(parsedDate.getTime())?'': 'যোগের তারিখ: '+parsedDate.toLocaleDateString('bn-BD');
+
+  content.append(name,number,date);
+  item.append(logo,content);
+  list.appendChild(item);
+ });
+}
+
+function showWalletAddForm(){
+ if((walletCardsData.cards||[]).length>=5){
+  alert('সর্বোচ্চ ৫টি কার্ড যোগ করা যাবে।');
+  return;
+ }
+ selectedWalletProvider='';
+ document.querySelectorAll('.wallet-provider-option').forEach(button=>button.classList.remove('selected'));
+ document.getElementById('walletAddForm').reset();
+ document.getElementById('walletFeedback').textContent='';
+ document.getElementById('walletTransactionPassword').type='password';
+ walletPage('walletAddPage');
+}
+
+function selectWalletProvider(provider){
+ if(!['BKASH','NAGAD','ROCKET'].includes(provider))return;
+ selectedWalletProvider=provider;
+ document.querySelectorAll('.wallet-provider-option').forEach(button=>{
+  button.classList.toggle('selected',button.dataset.walletProvider===provider);
+ });
+}
+
+function toggleTransactionPassword(){
+ const field=document.getElementById('walletTransactionPassword');
+ field.type=field.type==='password'?'text':'password';
+}
+
+async function submitWalletCard(event){
+ event.preventDefault();
+ const feedback=document.getElementById('walletFeedback');
+ const submit=document.getElementById('walletSubmitButton');
+ const mobile=document.getElementById('walletMobileNumber').value.trim();
+ const password=document.getElementById('walletTransactionPassword').value;
+
+ if(!selectedWalletProvider){
+  feedback.textContent='প্রথমে একটি পেমেন্ট মাধ্যম নির্বাচন করুন।';
+  return;
+ }
+ if(!/^[0-9]{10,11}$/.test(mobile.replace(/[\s-]/g,''))){
+  feedback.textContent='সঠিক ১০ বা ১১ সংখ্যার মোবাইল নম্বর লিখুন।';
+  return;
+ }
+ if(!/^[A-Za-z0-9]{8,72}$/.test(password)){
+  feedback.textContent='পাসওয়ার্ড ৮–৭২ অক্ষরের হতে হবে; শুধু ইংরেজি অক্ষর ও সংখ্যা ব্যবহার করুন।';
+  return;
+ }
+
+ submit.disabled=true;
+ submit.textContent='সংরক্ষণ হচ্ছে...';
+ feedback.textContent='';
+ try{
+  await GT88Auth.addCard(selectedWalletProvider,mobile,password);
+  await showMyCards();
+ }catch(error){
+  feedback.textContent=error.message||'কার্ড যোগ করা যায়নি।';
+ }finally{
+  submit.disabled=false;
+  submit.textContent='জমা দিন';
+ }
+}
+
 function profileAction(label){
+ if(label==='আমার কার্ড'){
+  showMyCards();
+  return;
+ }
  if(label==='জমা দিন'||label==='উত্তোলন'){
   alert('এই ব্যালেন্স বাস্তব টাকা নয়। জমা বা উত্তোলনের সুবিধা চালু নেই।');
   return;

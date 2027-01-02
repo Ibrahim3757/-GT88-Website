@@ -74,5 +74,41 @@
     });
   }
 
-  window.GT88Auth = { login, register, me, logout };
+
+  async function cardRequest(endpoint, method, payload) {
+    const token = sessionStorage.getItem('gt88_token');
+    if (!token) throw new Error('আগে লগইন করুন।');
+
+    let response;
+    try {
+      response = await fetch(API_BASE + endpoint, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + token
+        },
+        ...(payload ? { body: JSON.stringify(payload) } : {})
+      });
+    } catch (_) {
+      throw new Error('সার্ভারের সঙ্গে সংযোগ করা যাচ্ছে না।');
+    }
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || 'অনুরোধ সফল হয়নি।');
+    return data;
+  }
+
+  function getCards() {
+    return cardRequest('/api/cards', 'GET');
+  }
+
+  function addCard(provider, mobileNumber, transactionPassword) {
+    return cardRequest('/api/cards', 'POST', {
+      provider,
+      mobileNumber,
+      transactionPassword
+    });
+  }
+
+  window.GT88Auth = { login, register, me, logout, getCards, addCard };
 })();
