@@ -110,6 +110,38 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
 .provider-empty{display:none;color:#f2dfc7;font-size:13px;padding:13px 5px}
 .provider-empty.show{display:block}
 
+
+/* GT88 Profile Page */
+#profilePage{display:none;padding:18px 0 95px;min-height:calc(100vh - 137px);color:#fff}
+#profilePage.profile-visible{display:block}
+.profile-heading{display:flex;align-items:center;gap:12px;margin:4px 0 17px}
+.profile-back{border:1px solid #34443c;background:#17221c;color:#fff;border-radius:10px;width:38px;height:38px;font-size:23px;cursor:pointer}
+.profile-heading h2{font-size:20px;margin:0;font-weight:900}
+.profile-account{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 112px;gap:10px;min-height:190px;padding:17px;border:1px solid #34463b;border-radius:19px;background:linear-gradient(145deg,#202a25,#101813 70%);box-shadow:0 12px 28px #0006}
+.profile-account:after{content:"";position:absolute;right:-72px;top:-48px;width:205px;height:285px;background:linear-gradient(145deg,#83dcff,#39afe5);border-radius:48% 0 0 52%;transform:rotate(-12deg);box-shadow:-8px 0 24px #39afe533}
+.profile-user{position:relative;z-index:1;display:flex;align-items:center;gap:11px;min-width:0}
+.profile-avatar{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d9b45c,#8a6427);border:2px solid #f4d98b;color:#17130b;font-size:25px;font-weight:1000}
+.profile-user-info{min-width:0}.profile-user-info strong{display:block;font-size:16px;overflow-wrap:anywhere}
+.profile-member{display:inline-block;margin-top:5px;padding:4px 8px;border-radius:20px;background:#26392e;color:#a9e6c0;font-size:10px;font-weight:850}
+.profile-nickname{display:block;color:#b8c5bc;font-size:11px;margin-top:5px}
+.profile-signin{position:relative;z-index:2;align-self:center;justify-self:center;border:1px solid #fff;border-radius:22px;background:#138ac3;color:#fff;padding:10px 13px;font-size:12px;font-weight:950;white-space:nowrap;box-shadow:0 4px 15px #075b8a55;cursor:pointer}
+.profile-metrics{position:relative;z-index:1;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.profile-metric{background:#0a120eaa;border:1px solid #ffffff18;border-radius:11px;padding:10px 12px}
+.profile-metric span{display:block;color:#aebdb3;font-size:11px}
+.profile-metric strong{display:block;margin-top:5px;color:#f5d47d;font-size:19px}
+.profile-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 19px}
+.profile-action{border:1px solid #ffffff20;border-radius:12px;padding:13px 5px;font-size:13px;font-weight:900;color:#fff;cursor:pointer}
+.profile-action.deposit{background:linear-gradient(135deg,#e6bd59,#a97b26);color:#211907}
+.profile-action.withdraw{background:linear-gradient(135deg,#159d62,#087443)}
+.profile-action.cards{background:linear-gradient(135deg,#303a34,#171f1a)}
+.profile-menu-title{font-size:15px;font-weight:900;margin:0 0 11px;color:#f4d17a}
+.profile-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.profile-menu-item{position:relative;min-height:91px;padding:11px 4px 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;border:1px solid #303e35;border-radius:13px;background:linear-gradient(145deg,#1b2720,#101813);color:#f4f6f4;font-size:10px;font-weight:750;line-height:1.35;cursor:pointer;box-shadow:0 4px 12px #0003}
+.profile-menu-item:active{transform:scale(.97)}
+.profile-menu-icon{font-size:23px;line-height:1;color:#e5bf62}
+.profile-badge{position:absolute;top:5px;right:7px;min-width:17px;height:17px;padding:0 4px;display:grid;place-items:center;border-radius:20px;background:#e33b45;color:#fff;font-size:9px;font-weight:950}
+@media(max-width:390px){.profile-menu{gap:7px}.profile-menu-item{min-height:85px;font-size:9px}.profile-account{grid-template-columns:1fr 100px;padding:13px}.profile-signin{font-size:11px;padding:9px 10px}}
+
 </style>
 </head>
 <body>
@@ -117,7 +149,7 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
 <a class="brand gt88-brand" href="#"><span class="brand-crown">♛</span><span class="brand-gt">GT</span><span class="brand-88">88</span></a>
 <div class="actions" id="guestActions"><a class="btn ghost" href="#login" onclick="openAuth('login');return false">LOGIN</a><a class="btn primary" href="#register" onclick="openAuth('register');return false">REGISTER</a></div><div class="account-area" id="accountArea"><div class="account-info"><span class="account-name" id="accountUsername"></span><span class="account-balance">Balance: <strong id="accountBalance">00</strong></span></div><button class="logout-btn" type="button" onclick="logoutGT88()">LOGOUT</button></div>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="homePage">
 <section class="hero-slider" id="heroSlider" aria-label="GT88 featured banners">
 <div class="hero-slide text-slide active">
 <div class="hero-content">
@@ -181,6 +213,51 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
 </section>
 </main>
 
+<section id="profilePage" aria-label="আমার অ্যাকাউন্ট">
+ <div class="profile-heading">
+  <button class="profile-back" type="button" onclick="showGT88Home()" aria-label="ফিরে যান">‹</button>
+  <h2>আমার অ্যাকাউন্ট</h2>
+ </div>
+ <div class="profile-account">
+  <div class="profile-user">
+   <div class="profile-avatar" id="profileAvatar">♙</div>
+   <div class="profile-user-info">
+    <strong id="profileUsername">সদস্য</strong>
+    <span class="profile-member">GT88 সদস্য</span>
+    <span class="profile-nickname" id="profileNickname">আমার অ্যাকাউন্ট</span>
+   </div>
+  </div>
+  <button class="profile-signin" type="button" onclick="profileAction('সাইন ইন')">সাইন ইন</button>
+  <div class="profile-metrics">
+   <div class="profile-metric"><span>ব্যালেন্স</span><strong id="profileBalance">০০</strong></div>
+   <div class="profile-metric"><span>পয়েন্ট</span><strong id="profilePoints">০</strong></div>
+  </div>
+ </div>
+ <div class="profile-actions">
+  <button class="profile-action deposit" type="button" onclick="profileAction('জমা দিন')">জমা দিন</button>
+  <button class="profile-action withdraw" type="button" onclick="profileAction('উত্তোলন')">উত্তোলন</button>
+  <button class="profile-action cards" type="button" onclick="profileAction('আমার কার্ড')">আমার কার্ড</button>
+ </div>
+ <h3 class="profile-menu-title">আমার সেবা</h3>
+ <div class="profile-menu">
+  <button class="profile-menu-item" type="button" onclick="profileAction('বাজির ইতিহাস')"><span class="profile-menu-icon">▤</span><span>বাজির ইতিহাস</span></button>
+  <button class="profile-menu-item" type="button" onclick="profileAction('জমা রেকর্ড')"><span class="profile-menu-icon">↧</span><span>জমা রেকর্ড</span></button>
+  <button class="profile-menu-item" type="button" onclick="profileAction('উত্তোলন রেকর্ড')"><span class="profile-menu-icon">↥</span><span>উত্তোলন রেকর্ড</span></button>
+  <button class="profile-menu-item" type="button" onclick="profileAction('আমার পুরস্কার')"><span class="profile-badge">১</span><span class="profile-menu-icon">🎁</span><span>আমার পুরস্কার</span></button>
+  <button class="profile-menu-item" type="button" onclick="profileAction('সুরক্ষা কেন্দ্র')"><span class="profile-menu-icon">♧</span><span>সুরক্ষা কেন্দ্র</span></button>
+  <button class="profile-menu-item" type="button" onclick="profileAction('বন্ধুদের আমন্ত্রণ জানান')"><span class="profile-menu-icon">♧</span><span>বন্ধুদের আমন্ত্রণ জানান</span></button>
+  <button class="profile-menu-item" type="button" onclick="profileAction('লেনদেনের ইতিহাস')"><span class="profile-menu-icon">⇄</span><span>লেনদেনের ইতিহাস</span></button>
+  <button class="profile-menu-item" type="button" onclick="profileAction('লাভ এবং লস')"><span class="profile-menu-icon">▥</span><span>লাভ এবং লস</span></button>
+  <button class="profile-menu-item" type="button" onclick="profileAction('রিবেট')"><span class="profile-menu-icon">৳</span><span>রিবেট</span></button>
+  <button class="profile-menu-item" type="button" onclick="profileAction('মিশন')"><span class="profile-badge">১</span><span class="profile-menu-icon">🏆</span><span>মিশন</span></button>
+  <button class="profile-menu-item" type="button" onclick="profileAction('পরামর্শ')"><span class="profile-menu-icon">✉</span><span>পরামর্শ</span></button>
+  <button class="profile-menu-item" type="button" onclick="profileAction('মেইল')"><span class="profile-badge">৬</span><span class="profile-menu-icon">✉</span><span>মেইল</span></button>
+  <button class="profile-menu-item" type="button" onclick="profileAction('কাস্টমার সার্ভিস')"><span class="profile-menu-icon">☏</span><span>কাস্টমার সার্ভিস</span></button>
+  <button class="profile-menu-item" type="button" onclick="profileAction('অ্যাপ ডাউনলোড করুন')"><span class="profile-menu-icon">⬇</span><span>অ্যাপ ডাউনলোড করুন</span></button>
+  <button class="profile-menu-item" type="button" onclick="profileAction('সাহায্য কেন্দ্র')"><span class="profile-menu-icon">?</span><span>সাহায্য কেন্দ্র</span></button>
+ </div>
+</section>
+
 <div class="auth-overlay" id="authOverlay" onclick="if(event.target===this)closeAuth()">
  <section class="auth-box" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <button class="auth-close" type="button" onclick="closeAuth()" aria-label="Close">×</button>
@@ -218,7 +295,7 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
 </div>
 
 <footer><nav class="wrap bottom">
-<a class="active" href="#"><b>⌂</b>Home</a><a href="#promotion" onclick="gate('Promotion')"><b>✦</b>Promotion</a><a href="#invitation" onclick="gate('Invitation')"><b>♧</b>Invitation</a><a href="#deposit" onclick="gate('Deposit')"><b>◈</b>Deposit</a><a href="#profile" onclick="gate('Profile')"><b>♙</b>Profile</a>
+<a class="active" id="homeNav" href="#" onclick="showGT88Home();return false"><b>⌂</b>Home</a><a href="#promotion" onclick="gate('Promotion');return false"><b>✦</b>Promotion</a><a href="#invitation" onclick="gate('Invitation');return false"><b>♧</b>Invitation</a><a href="#deposit" onclick="gate('Deposit');return false"><b>◈</b>Deposit</a><a id="profileNav" href="#profile" onclick="showGT88Profile();return false"><b>♙</b>Profile</a>
 </nav></footer>
 <script src="assets/auth.js"></script>
 <script>
@@ -249,7 +326,34 @@ async function logoutGT88(){
 }
 function gate(feature){
  if(!currentGT88User){openAuth('login');return;}
- alert(feature+' — This section will be available soon.');
+ alert('“'+feature+'” বিভাগটি এখনো চালু হয়নি।');
+}
+function showGT88Profile(){
+ if(!currentGT88User){openAuth('login');return;}
+ document.getElementById('homePage').style.display='none';
+ const page=document.getElementById('profilePage');
+ page.classList.add('profile-visible');
+ document.getElementById('profileUsername').textContent=currentGT88User.username||'সদস্য';
+ document.getElementById('profileNickname').textContent=currentGT88User.username||'আমার অ্যাকাউন্ট';
+ document.getElementById('profileAvatar').textContent=(currentGT88User.username||'সদস্য').trim().charAt(0).toUpperCase()||'♙';
+ document.getElementById('profileBalance').textContent=currentGT88User.balance??'০০';
+ document.getElementById('profileNav').classList.add('active');
+ document.getElementById('homeNav').classList.remove('active');
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function showGT88Home(){
+ document.getElementById('profilePage').classList.remove('profile-visible');
+ document.getElementById('homePage').style.display='';
+ document.getElementById('homeNav').classList.add('active');
+ document.getElementById('profileNav').classList.remove('active');
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function profileAction(label){
+ if(label==='জমা দিন'||label==='উত্তোলন'){
+  alert('এই ব্যালেন্স বাস্তব টাকা নয়। জমা বা উত্তোলনের সুবিধা চালু নেই।');
+  return;
+ }
+ alert('“'+label+'” সুবিধাটি এখনো চালু হয়নি।');
 }
 
 function openAuth(type){document.getElementById('authOverlay').classList.add('open');showAuthForm(type);}
