@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07110d">
-<meta name="description" content="GT88 premium free-play game collection. Demo balance has no cash value and cannot be withdrawn or redeemed.">
+<meta name="description" content="GT88 premium gaming platform with featured games, account access, and a growing game collection.">
 <title>GT88 — Premium Free Play</title>
 <style>
 :root{--bg:#07100c;--panel:#101b15;--green:#16a365;--gold:#d9b45c;--muted:#9aab9f;--line:#26392d;--white:#f4f7f4}
@@ -29,7 +29,7 @@ header{position:sticky;top:0;z-index:10;background:#07100cef;border-bottom:1px s
 @media(max-width:760px){.hero-slider{height:115px;border-radius:13px}.hero-slide.text-slide{padding:10px 14px}.hero-content .eyebrow{font-size:8px;letter-spacing:1.4px}.hero-content h1{font-size:19px;margin:5px 0}.hero-content p{font-size:9px;line-height:1.25;margin-bottom:6px}.hero-content .btn{padding:5px 8px;font-size:9px}}
 @media(prefers-reduced-motion:no-preference){.hero-slide{animation:heroFade .45s ease}}
 @keyframes heroFade{from{opacity:.55}to{opacity:1}}
-.demo-note{display:inline-flex;gap:8px;align-items:center;margin-top:14px;color:#b7c9bd;font-size:11px}.dot{width:7px;height:7px;background:#24c77c;border-radius:50%;box-shadow:0 0 12px #24c77c}
+.account-note{display:inline-flex;gap:8px;align-items:center;margin-top:14px;color:#b7c9bd;font-size:11px}.dot{width:7px;height:7px;background:#24c77c;border-radius:50%;box-shadow:0 0 12px #24c77c}
 .notice{padding:10px 13px;border-radius:10px;background:#17251a;border:1px solid #344a35;color:#c4d1c7;font-size:11px;margin:14px 0}
 .jackpot{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(100deg,#14281b,#0c1710);border:1px solid #38523d;border-radius:16px;padding:15px 20px;margin:20px 0}.jackpot small{display:block;font-size:13px;font-weight:950;letter-spacing:1.5px}.jackpot-live{color:#20e878;text-shadow:0 0 8px #20e87888}.jackpot-title{color:#ff3030;font-weight:1000;text-shadow:0 0 8px #ff303088}.jackpot strong{font-size:clamp(22px,4vw,31px);color:#20e878;letter-spacing:2px;text-shadow:0 0 8px #20e87888,0 0 18px #087c20aa}.tag{font-size:10px;color:#c4d4c8;border:1px solid #38523d;padding:6px 9px;border-radius:20px}.live-tag{display:inline-flex;align-items:center;gap:7px;color:#20e878;border:1px solid #20e878;background:#063b20;font-weight:950;letter-spacing:1.5px;text-shadow:0 0 8px #20e878;box-shadow:0 0 12px #20e87866;animation:liveGlow 1.8s ease-in-out infinite}
 .live-tag:before{content:"";width:7px;height:7px;border-radius:50%;background:#20ff82;box-shadow:0 0 6px #20ff82,0 0 13px #20ff82;animation:livePulse 1.2s ease-in-out infinite}
@@ -57,7 +57,8 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
 .auth-form input{width:100%;padding:13px;border:1px solid #38523d;border-radius:9px;background:#07100c;color:white;font-size:14px;outline:none}
 .auth-form input:focus{border-color:var(--gold)}
 .auth-submit{width:100%;margin-top:19px;padding:13px;border:0;border-radius:10px;background:linear-gradient(100deg,#168c59,#20b878);color:white;font-weight:900;font-size:14px;cursor:pointer}
-.auth-demo{font-size:10px;color:#aebdb2;text-align:center;margin:14px 0 0}
+.auth-note{font-size:10px;color:#aebdb2;text-align:center;margin:14px 0 0}
+.auth-status{font-size:12px;text-align:center;line-height:1.5;margin:12px 0;color:var(--gold);min-height:18px}.auth-status.error{color:#ff7777}.auth-status.success{color:#20c878}
 
 .auth-box{max-height:94vh;overflow-y:auto}
 .auth-art{display:block;width:calc(100% + 48px);height:auto;max-height:180px;object-fit:contain;object-position:center;margin:-24px -24px 18px;border-radius:19px 19px 0 0;background:#07100c}
@@ -171,11 +172,11 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
 <section class="games" id="gameGrid">
 <article class="game" data-cat="SLOT"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/golden-dragon.jpg" alt="Golden Dragon game artwork"></div><div class="game-info"><h3>Golden Dragon</h3><p>Featured · Slot</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
 <article class="game" data-cat="SLOT"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/slot-machine.jpg" alt="Diamond slot machine artwork"></div><div class="game-info"><h3>Diamond Fortune</h3><p>Popular · Slot</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
-<article class="game" data-cat="LIVE"><div class="art"><span class="provider">DEMO TABLE</span><img src="assets/live-dealer.jpg" alt="Live dealer table artwork"></div><div class="game-info"><h3>Emerald Table</h3><p>Table · Live style</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
+<article class="game" data-cat="LIVE"><div class="art"><span class="provider">GT88 TABLE</span><img src="assets/live-dealer.jpg" alt="Live dealer table artwork"></div><div class="game-info"><h3>Emerald Table</h3><p>Table · Live style</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
 <article class="game" data-cat="POKER"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/playing-cards.jpg" alt="Playing cards and poker chips artwork"></div><div class="game-info"><h3>Royal Poker</h3><p>Cards · Poker</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
 <article class="game" data-cat="FISHING"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/fishing.jpg" alt="Underwater fishing game artwork"></div><div class="game-info"><h3>Ocean Treasure</h3><p>Arcade · Fishing</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
 <article class="game" data-cat="SLOT"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/diamond-treasure.jpg" alt="Moonlight diamond treasure artwork"></div><div class="game-info"><h3>Moonlight Riches</h3><p>Featured · Slot</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
-<article class="game" data-cat="AVIATOR"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/airplane.jpg" alt="Airplane game artwork"></div><div class="game-info"><h3>Sky Flight</h3><p>Arcade · Flight demo</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
+<article class="game" data-cat="AVIATOR"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/airplane.jpg" alt="Airplane game artwork"></div><div class="game-info"><h3>Sky Flight</h3><p>Arcade · Flight Arcade</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
 <article class="game" data-cat="POKER"><div class="art"><span class="provider">GT88 ORIGINAL</span><img src="assets/playing-cards.jpg" alt="Classic playing cards artwork"></div><div class="game-info"><h3>Classic Cards</h3><p>Cards · Poker</p><button class="play" onclick="gate('Login to play')">PLAY NOW</button></div></article>
 </section>
 </main>
@@ -190,7 +191,7 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
   <div id="loginPanel">
    <h2 id="authTitle">Welcome Back</h2>
    <p class="sub">Login to your GT88 account</p>
-   <form class="auth-form" onsubmit="demoAuth(event)">
+   <form class="auth-form" onsubmit="submitHomeAuth(event)">
     <label>Username</label><input name="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="Enter username">
     <label>Password</label><input name="password" type="password" required minlength="8" maxlength="72" autocomplete="current-password" placeholder="Enter password">
     <button class="auth-submit" type="submit">LOGIN</button>
@@ -200,7 +201,7 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
    <img class="auth-art" src="assets/gt88-registration-art.webp" alt="GT88 Gaming Artwork">
    <h2>Create Account</h2>
    <p class="sub">Register your GT88 account</p>
-   <form class="auth-form" onsubmit="demoAuth(event)">
+   <form class="auth-form" onsubmit="submitHomeAuth(event)">
     <label>Username</label><input name="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="Choose username">
     <label>Password</label><input id="regPassword" name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Create password">
     <label>Confirm Password</label><input id="regConfirm" name="confirmPassword" type="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Confirm password">
@@ -208,6 +209,7 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
     <button class="auth-submit" type="submit">CREATE ACCOUNT</button>
    </form>
   </div>
+  <p id="homeAuthStatus" class="auth-status" role="status" aria-live="polite"></p>
   <div id="registerSwitch" class="auth-switch" hidden>
    <span>Already have an account?</span>
    <button type="button" onclick="showAuthForm('login')">LOGIN</button>
@@ -218,12 +220,14 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#08110df2;bor
 <footer><nav class="wrap bottom">
 <a class="active" href="#"><b>⌂</b>Home</a><a href="#promotion" onclick="gate('Promotion')"><b>✦</b>Promotion</a><a href="#invitation" onclick="gate('Invitation')"><b>♧</b>Invitation</a><a href="#balance" onclick="gate('Balance')"><b>◈</b>Balance</a><a href="#profile" onclick="gate('Profile')"><b>♙</b>Profile</a>
 </nav></footer>
+<script src="assets/auth.js"></script>
 <script>
-function gate(feature){alert(feature+' — This is the GT88 homepage preview. Login and account features will be connected in a later stage.');}
+function gate(feature){alert(feature+' — Additional account features will be available in a later update.');}
 
 function openAuth(type){document.getElementById('authOverlay').classList.add('open');showAuthForm(type);}
 function closeAuth(){document.getElementById('authOverlay').classList.remove('open');}
 function showAuthForm(type){
+ setHomeAuthStatus('');
  const isRegister=type==='register';
  document.getElementById('loginPanel').hidden=isRegister;
  document.getElementById('registerPanel').hidden=!isRegister;
@@ -232,13 +236,40 @@ function showAuthForm(type){
  document.getElementById('registerTab').classList.toggle('active',isRegister);
  document.getElementById('authTitle').textContent=isRegister?'Create Account':'Welcome Back';
 }
-function demoAuth(event){
+function setHomeAuthStatus(message, type='') {
+ const status=document.getElementById('homeAuthStatus');
+ status.textContent=message;
+ status.className='auth-status'+(type?' '+type:'');
+}
+async function submitHomeAuth(event){
  event.preventDefault();
- const form=event.target;
- if(form.closest('#registerPanel') && document.getElementById('regPassword').value!==document.getElementById('regConfirm').value){
-  alert('Passwords do not match.');return;
+ const form=event.currentTarget;
+ const isRegister=!!form.closest('#registerPanel');
+ const button=form.querySelector('button[type="submit"]');
+ const originalText=button.textContent;
+ const values=new FormData(form);
+ const username=String(values.get('username')||'').trim();
+ const password=String(values.get('password')||'');
+ button.disabled=true;
+ button.textContent=isRegister?'CREATING ACCOUNT...':'LOGGING IN...';
+ setHomeAuthStatus('Connecting securely...');
+ try {
+  if(isRegister){
+   const confirmPassword=String(values.get('confirmPassword')||'');
+   const mobileNumber=String(values.get('mobileNumber')||'');
+   if(password!==confirmPassword) throw new Error('Passwords do not match.');
+   await GT88Auth.register(username,password,confirmPassword,mobileNumber);
+   setHomeAuthStatus('Account created successfully.','success');
+  } else {
+   await GT88Auth.login(username,password);
+   setHomeAuthStatus('Login successful.','success');
+  }
+ } catch(error) {
+  setHomeAuthStatus(error.message||'Something went wrong. Please try again.','error');
+ } finally {
+  button.disabled=false;
+  button.textContent=originalText;
  }
- alert('The form is ready. Account connection will be enabled when the backend is integrated.');
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth();});
 

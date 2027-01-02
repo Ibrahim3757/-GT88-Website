@@ -1,4 +1,3 @@
-GT88 Premium Homepage Preview
+GT88 Premium Gaming Platform
 Open index.html in a modern browser.
-This is a static homepage prototype only. Login, registration, user accounts, balance, backend, admin panel and provider APIs are not connected.
-All displayed credits/jackpot are demo-only and have no cash value.
+Account registration and login connect to the GT88 authentication service.

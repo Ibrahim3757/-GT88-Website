@@ -27,6 +27,7 @@ input:focus{border-color:var(--green);box-shadow:0 0 0 2px #16a36522}
 .note{margin-top:18px;text-align:center;font-size:11px;line-height:1.6;color:var(--muted)}
 .back{display:block;text-align:center;margin-top:20px;color:var(--gold);font-size:12px;font-weight:800}
 .hidden{display:none}
+.auth-status{font-size:12px;text-align:center;line-height:1.5;margin:12px 0;color:#f4c84f;min-height:18px}.auth-status.error{color:#ff7777}.auth-status.success{color:#20c878}
 .notice{font-size:11px;color:#c4d1c7;background:#17251a;border:1px solid #344a35;border-radius:9px;padding:10px;margin-top:16px;line-height:1.5}
 </style>
 </head>
@@ -51,7 +52,7 @@ input:focus{border-color:var(--green);box-shadow:0 0 0 2px #16a36522}
 
 <form id="registerForm" class="hidden">
 <h1>Create Account</h1>
-<p class="subtitle">Join the GT88 free-play experience</p>
+<p class="subtitle">Create your GT88 account</p>
 <label for="username">Username</label>
 <input id="username" name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" required placeholder="Choose username">
 <label for="password">Password</label>
@@ -63,32 +64,79 @@ input:focus{border-color:var(--green);box-shadow:0 0 0 2px #16a36522}
 <button class="submit" type="submit">CREATE ACCOUNT</button>
 </form>
 
-<div class="notice">GT88 is a free-play demo. Balance has no cash value and cannot be withdrawn or redeemed.</div>
+<p id="authStatus" class="auth-status" role="status" aria-live="polite"></p><div class="notice">Your GT88 account keeps your Balance and account activity in one place.</div>
 </div>
 <a class="back" href="index.html">← BACK TO HOME</a>
 <p class="note">GT88 · Premium Free Play</p>
 </div>
+<script src="assets/auth.js"></script>
 <script>
-function showForm(type){
- const login=type==='login';
- document.getElementById('loginForm').classList.toggle('hidden',!login);
- document.getElementById('registerForm').classList.toggle('hidden',login);
- document.getElementById('loginTab').classList.toggle('active',login);
- document.getElementById('registerTab').classList.toggle('active',!login);
- history.replaceState(null,'',login?'#login':'#register');
-}
-if(location.hash==='#register')showForm('register');
+const authStatus = document.getElementById('authStatus');
 
-document.getElementById('registerForm').addEventListener('submit',function(e){
- e.preventDefault();
- const password=document.getElementById('password').value;
- const confirm=document.getElementById('confirmPassword').value;
- if(password!==confirm){alert('Passwords do not match.');return;}
- alert('Registration form is ready. Backend connection will be added in the next stage.');
+function setAuthStatus(message, type) {
+  authStatus.textContent = message;
+  authStatus.className = 'auth-status' + (type ? ' ' + type : '');
+}
+
+function showForm(type) {
+  const login = type === 'login';
+  document.getElementById('loginForm').classList.toggle('hidden', !login);
+  document.getElementById('registerForm').classList.toggle('hidden', login);
+  document.getElementById('loginTab').classList.toggle('active', login);
+  document.getElementById('registerTab').classList.toggle('active', !login);
+  setAuthStatus('', '');
+  history.replaceState(null, '', login ? '#login' : '#register');
+}
+
+if (location.hash === '#register') showForm('register');
+
+async function submitAuth(form, action) {
+  const button = form.querySelector('button[type="submit"]');
+  const originalText = button.textContent;
+  button.disabled = true;
+  button.textContent = 'PLEASE WAIT...';
+  setAuthStatus('Connecting securely...', '');
+
+  try {
+    await action();
+    setAuthStatus('Success. Opening your account...', 'success');
+    window.location.href = 'index.html';
+  } catch (error) {
+    setAuthStatus(error.message || 'Something went wrong. Please try again.', 'error');
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+}
+
+document.getElementById('registerForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const username = form.elements.username.value;
+  const password = form.elements.password.value;
+  const confirmPassword = form.elements.confirmPassword.value;
+  const mobileNumber = form.elements.mobileNumber.value;
+
+  if (password !== confirmPassword) {
+    setAuthStatus('Passwords do not match.', 'error');
+    return;
+  }
+
+  submitAuth(form, () =>
+    GT88Auth.register(username, password, confirmPassword, mobileNumber)
+  );
 });
-document.getElementById('loginForm').addEventListener('submit',function(e){
- e.preventDefault();
- alert('Login form is ready. Backend connection will be added in the next stage.');
+
+document.getElementById('loginForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const form = e.currentTarget;
+
+  submitAuth(form, () =>
+    GT88Auth.login(
+      form.elements.username.value,
+      form.elements.password.value
+    )
+  );
 });
 </script>
 </body>
